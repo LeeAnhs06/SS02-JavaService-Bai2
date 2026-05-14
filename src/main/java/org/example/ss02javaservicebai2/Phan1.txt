@@ -1,0 +1,12 @@
+POST và PUT khác nhau thế nào?
+POST: dùng để tạo mới. Gửi lại nhiều lần có thể tạo nhiều bản ghi (dễ bị trùng).
+PUT: dùng để cập nhật theo ID cụ thể (ví dụ /api/customers/5). Gửi lại nhiều lần thì vẫn chỉ cập nhật 1 bản ghi đó, không sinh thêm bản ghi.
+Vì sao dùng POST cho cả tạo & cập nhật dễ bị trùng?
+Vì code của bạn làm kiểu:
+
+Không có id → coi như tạo mới.
+Có id mà không tìm thấy trong danh sách → cũng tạo mới luôn (customers.add(customer)).
+Nên khi tester cập nhật mà:
+
+gửi thiếu/sai id, hoặc
+bấm cập nhật nhanh (request bị gửi lặp), thì hệ thống dễ tạo thêm bản ghi mới, dẫn đến trùng dữ liệu.
